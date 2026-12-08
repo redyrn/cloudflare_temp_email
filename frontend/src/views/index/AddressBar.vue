@@ -98,6 +98,7 @@ onMounted(async () => {
                     <li>Pengunjung tidak bisa bikin alamat sendiri (registrasi ditutup) — hanya admin yang bisa.</li>
                     <li>Mail ke alamat yang belum dibuat di UI tetap tersimpan dan terlihat di Admin → Emails, tapi untuk dibaca lewat mailbox, alamatnya harus dibuat dulu.</li>
                     <li>Pengaturan routing email (catch-all dll.) ada di Cloudflare Dashboard → Email Routing, bukan di sini.</li>
+                    <li>Masuk admin: ketuk logo di pojok kiri atas 5 kali, atau buka <span style="font-family: monospace;">/admin</span> langsung, lalu masukin password admin. Di aplikasi Android juga sama — ketuk logo 5 kali (tidak ada address bar).</li>
                 </ul>
             </n-card>
         </div>
