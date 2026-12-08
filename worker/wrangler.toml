@@ -1,0 +1,21 @@
+name = "cloudflare_temp_email"
+main = "src/worker.ts"
+compatibility_date = "2025-04-01"
+compatibility_flags = [ "nodejs_compat" ]
+keep_vars = true
+
+[triggers]
+crons = [ "0 0 * * *" ]
+
+[vars]
+PREFIX = "tmp"
+DEFAULT_DOMAINS = ["redy.web.id"]
+DOMAINS = ["redy.web.id"]
+ENABLE_USER_CREATE_EMAIL = false
+ENABLE_USER_DELETE_EMAIL = true
+ENABLE_AUTO_REPLY = false
+
+[[d1_databases]]
+binding = "DB"
+database_name = "temp-email-db"
+database_id = "69522221-db64-4284-bdba-a74d466ffdd7"
