@@ -60,7 +60,7 @@ onMounted(async () => {
                 <AddressManagement />
             </n-card>
         </div>
-        <div v-else class="center">
+        <div v-else class="center-col">
             <n-card :bordered="false" embedded style="max-width: 600px;">
                 <n-alert v-if="jwt" type="warning" :show-icon="false" :bordered="false" closable>
                     <span>{{ t('fetchAddressError') }}</span>
@@ -73,6 +73,32 @@ onMounted(async () => {
                     </template>
                     {{ t('userCenter') }}
                 </n-button>
+            </n-card>
+            <n-card :bordered="false" embedded style="max-width: 600px; margin-top: 16px; text-align: left;">
+                <h3 style="margin: 0 0 8px;">Cara Penggunaan — Temp Email redy.web.id</h3>
+                <p style="margin: 0 0 6px;"><strong>1. Bikin alamat baru (hanya admin)</strong></p>
+                <ul style="margin: 0 0 10px; padding-left: 20px;">
+                    <li>Buka panel Admin (<span style="font-family: monospace;">/admin</span>) dan login pakai password admin.</li>
+                    <li>Mailbox Management → Create Email Address.</li>
+                    <li>Acak: klik "Generate Fake Name". Kalau switch prefix nyala, "tmp" nempel di depan nama.</li>
+                    <li>Nama khusus: matiin switch prefix, ketik nama sendiri, klik Create.</li>
+                    <li>Alamat jadi <span style="font-family: monospace;">nama@redy.web.id</span>. Simpan credential (JWT) / link auto-login dari dialog sukses.</li>
+                </ul>
+                <p style="margin: 0 0 6px;"><strong>2. Buka mailbox</strong></p>
+                <ul style="margin: 0 0 10px; padding-left: 20px;">
+                    <li>Di halaman utama, masukin Email Address Credential (JWT) lalu klik "Log In to Mailbox".</li>
+                    <li>Atau klik link auto-login dari dialog sukses saat bikin alamat.</li>
+                </ul>
+                <p style="margin: 0 0 6px;"><strong>3. Lihat semua mail masuk</strong></p>
+                <ul style="margin: 0 0 10px; padding-left: 20px;">
+                    <li>Panel Admin → Emails (semua mail ke domain ini tercatat di sana).</li>
+                </ul>
+                <p style="margin: 0 0 6px;"><strong>Catatan</strong></p>
+                <ul style="margin: 0; padding-left: 20px;">
+                    <li>Pengunjung tidak bisa bikin alamat sendiri (registrasi ditutup) — hanya admin yang bisa.</li>
+                    <li>Mail ke alamat yang belum dibuat di UI tetap tersimpan dan terlihat di Admin → Emails, tapi untuk dibaca lewat mailbox, alamatnya harus dibuat dulu.</li>
+                    <li>Pengaturan routing email (catch-all dll.) ada di Cloudflare Dashboard → Email Routing, bukan di sini.</li>
+                </ul>
             </n-card>
         </div>
         <AddressCredentialModal v-model:show="showAddressCredential" :address="settings.address" :jwt="jwt"
@@ -102,6 +128,13 @@ onMounted(async () => {
     text-align: left;
     place-items: center;
     justify-content: center;
+    margin: 20px;
+}
+
+.center-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     margin: 20px;
 }
 
